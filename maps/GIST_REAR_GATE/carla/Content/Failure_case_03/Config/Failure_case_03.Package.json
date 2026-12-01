@@ -1,0 +1,10 @@
+{
+    "props": [],
+    "maps": [
+        {
+            "name": "Failure_case_03",
+            "path": "/Game/Failure_case_03/Maps/Failure_case_03",
+            "use_carla_materials": false
+        }
+    ]
+}

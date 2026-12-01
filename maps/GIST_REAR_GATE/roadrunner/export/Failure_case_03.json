@@ -1,0 +1,11 @@
+{
+  "maps": [
+    {
+      "name": "Failure_case_03",
+      "xodr": "./failure_case_03.xodr",
+      "source": "./failure_case_03.fbx",
+      "use_carla_materials": false
+    }
+  ],
+  "props": []
+}

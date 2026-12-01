@@ -1,0 +1,45 @@
+{
+  "map": "Failure_case_03",
+  "traffic_hand": "right",
+  "direction": "east_to_north",
+  "lane_sequence": [
+    {"road_id": 2, "lane_id": 1},
+    {"road_id": 107, "lane_id": 1},
+    {"road_id": 1, "lane_id": -1}
+  ],
+  "start": {
+    "name": "Route_00_Start_Red",
+    "x": 67.31,
+    "y": -108.04,
+    "z": 0.55,
+    "yaw": 180.8
+  },
+  "checkpoints": [
+    {"name": "Route_01", "x": 57.31, "y": -108.18},
+    {"name": "Route_02", "x": 45.31, "y": -108.35},
+    {"name": "Route_03", "x": 33.31, "y": -108.52},
+    {"name": "Route_04", "x": 21.31, "y": -108.69},
+    {"name": "Route_05", "x": 9.31, "y": -108.85},
+    {"name": "Route_06_TurnEntry", "x": 3.31, "y": -108.94},
+    {"name": "Route_07", "x": -4.29, "y": -107.56},
+    {"name": "Route_08", "x": -9.88, "y": -104.06},
+    {"name": "Route_09", "x": -13.74, "y": -98.58},
+    {"name": "Route_10_TurnMiddle", "x": -14.96, "y": -92.05},
+    {"name": "Route_11", "x": -14.86, "y": -85.96},
+    {"name": "Route_12", "x": -14.35, "y": -79.91},
+    {"name": "Route_13_LaneRecovery", "x": -14.03, "y": -74.06},
+    {"name": "Route_14", "x": -14.05, "y": -70.10},
+    {"name": "Route_15", "x": -14.15, "y": -60.10},
+    {"name": "Route_16", "x": -14.25, "y": -50.10},
+    {"name": "Route_17_End_Green", "x": -14.35, "y": -40.10}
+  ],
+  "checkpoint_radius_m": 2.7,
+  "end_radius_m": 2.0,
+  "target_speed_kmh": 20.0,
+  "max_seconds": 240.0,
+  "visualization": {
+    "start_color": "red",
+    "route_color": "cyan",
+    "end_color": "green"
+  }
+}

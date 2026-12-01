@@ -1,0 +1,11 @@
+{
+  "maps": [
+    {
+      "name": "GIST_MAP",
+      "xodr": "./GIST_MAP.xodr",
+      "source": "./GIST_MAP.fbx",
+      "use_carla_materials": false
+    }
+  ],
+  "props": []
+}
