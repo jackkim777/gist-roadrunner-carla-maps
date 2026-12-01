@@ -1,15 +1,13 @@
-# CARLA에서 GIST_MAP 사용하기
+# CARLA에서 GIST 맵 사용하기
 
 ## 요구 사항
 
-- CARLA 0.9.15 source build
-- Unreal Engine 4.26
-- Python 환경
-- Windows PowerShell
+- 도로망만 확인할 때는 CARLA 0.9.15 서버와 호환되는 Python API가 필요하다.
+- FBX를 가져오거나 후문 맵의 Unreal 파일을 설치할 때는 CARLA 0.9.15 소스 프로젝트, Unreal Engine 4.26, Windows PowerShell을 사용한다.
 
-CARLA packaged release만으로 FBX를 편집 가능한 Unreal map으로 변환하기 어렵다. 이 문서는 CARLA source project를 기준으로 한다.
+## GIST 전체 맵
 
-## 제공되는 두 가지 OpenDRIVE
+### 제공되는 두 가지 OpenDRIVE
 
 1. `export/roadrunner_snapshot_20260407/GIST_MAP.xodr`
    - RoadRunner 경량 export와 함께 생성된 파일
@@ -18,13 +16,28 @@ CARLA packaged release만으로 FBX를 편집 가능한 Unreal map으로 변환�
 
 두 파일은 SHA256이 다르며 동일 revision이 아니다. 재현 목적에 맞는 파일을 명시적으로 선택해야 한다.
 
-## 방법 A: OpenDRIVE만 동적으로 확인
+### 방법 A — OpenDRIVE만 동적으로 확인
 
 시각 mesh가 필요하지 않고 도로 연결과 waypoint만 확인하려면 CARLA Python API의 `generate_opendrive_world()`를 사용할 수 있다.
 
 이 방법은 FBX의 건물, 수목, 재질 및 RoadRunner 장면 외형을 재현하지 않는다.
 
-## 방법 B: FBX/XODR를 CARLA source project에 import
+CARLA 서버를 실행하고, 이 저장소의 루트에서 서버와 호환되는 `carla` Python 패키지를 설치한 환경의 Python을 연다. 아래 코드는 로컬의 기본 RPC 포트인 2000에 연결해 기존 CARLA 월드를 GIST 도로망으로 교체한다.
+
+```python
+from pathlib import Path
+
+import carla
+
+xodr_path = Path("maps/GIST_MAP/carla/opendrive_snapshot/GIST_MAP.xodr")
+client = carla.Client("127.0.0.1", 2000)
+client.set_timeout(60.0)
+world = client.generate_opendrive_world(xodr_path.read_text(encoding="utf-8-sig"))
+print("로드된 맵:", world.get_map().name)
+print("생성된 웨이포인트 수:", len(world.get_map().generate_waypoints(2.0)))
+```
+
+### 방법 B — FBX/XODR를 CARLA 소스 프로젝트로 가져오기
 
 저장소 루트에서 다음 명령으로 import package를 CARLA의 `Import/GIST_MAP` 폴더에 준비한다.
 
@@ -49,7 +62,7 @@ Unreal/CarlaUE4/Content/GIST_MAP/
 └── Static/
 ```
 
-## Unreal Editor에서 확인
+### Unreal Editor에서 확인
 
 1. `Unreal/CarlaUE4/CarlaUE4.uproject`를 UE4.26으로 연다.
 2. Content Browser에서 `GIST_MAP` package를 찾는다.
@@ -57,7 +70,7 @@ Unreal/CarlaUE4/Content/GIST_MAP/
 4. 도로 mesh와 OpenDRIVE 정렬 상태를 확인한다.
 5. spawn point, waypoint 및 차량 collision을 확인한다.
 
-## 알려진 문제
+### 알려진 문제
 
 - 건물과 수목을 포함한 전체 장면은 매우 크며 import 도중 오류 또는 불완전한 결과가 발생했다.
 - 대형 asset을 제거한 단순화 버전은 CARLA에서 제한적으로 열렸지만 RoadRunner 원본과 시각적으로 달랐다.
@@ -65,7 +78,7 @@ Unreal/CarlaUE4/Content/GIST_MAP/
 - 제공 FBX snapshot과 최신 RoadRunner 장면은 동일 revision이 아니다.
 - 이 맵은 학습 데이터 생성에 사용되지 않았다.
 
-## 검증 항목
+### 검증 항목
 
 import 후 최소한 다음을 확인한다.
 

@@ -1,24 +1,24 @@
-# RoadRunner에서 GIST_MAP 열기
+# RoadRunner에서 GIST 맵 열기
 
 ## 요구 사항
 
 - RoadRunner R2025b Update 1 권장
-- 유효한 RoadRunner 라이선스
+- 구매했거나 소속 기관에서 제공한 유효한 MathWorks RoadRunner 라이선스. 장면을 열거나 편집하려면 설치 후 라이선스를 활성화한다. [MathWorks 설치 및 활성화 안내](https://www.mathworks.com/help/roadrunner/ug/install-and-activate-roadrunner.html)
 - 충분한 메모리와 GPU 메모리
 
 프로젝트 파일의 메타데이터에는 `RoadRunner R2025b Update 1`로 저장된 것으로 기록되어 있다. 다른 버전에서 열 경우 원본 저장소를 직접 덮어쓰지 말고 복사본을 사용한다.
 
-## 프로젝트 열기
+## GIST 전체 맵 열기
 
-1. 이 저장소를 Git LFS와 함께 clone한다.
+1. [README의 다운로드 명령](../README.md#대용량-파일)으로 저장소를 받는다.
 2. RoadRunner를 실행한다.
-3. 프로젝트 폴더로 다음 경로를 선택한다.
+3. 시작 화면에서 **Open Project**를 선택하고 다음 프로젝트 폴더를 지정한다.
 
    ```text
    maps/GIST_MAP/roadrunner_project
    ```
 
-4. 프로젝트가 열린 뒤 다음 장면을 연다.
+4. 프로젝트가 열리면 **File → Open Scene**에서 다음 장면을 선택한다.
 
    ```text
    Scenes/GIST_MAP.rrscene
@@ -68,7 +68,7 @@ maps/GIST_REAR_GATE/roadrunner/source/GIST_REAR_GATE.rrscene
 
 1. RoadRunner에서 `GIST_MAP`과 동일한 프로젝트 또는 호환되는 프로젝트를 연다.
 2. `GIST_REAR_GATE.rrscene`을 프로젝트의 `Scenes` 폴더로 복사한다.
-3. RoadRunner에서 장면을 연다.
+3. **File → Open Scene**에서 `GIST_REAR_GATE.rrscene`을 연다.
 4. asset 누락 경고가 나오면 기본 RoadRunner asset library 경로를 다시 연결한다.
 
 CARLA용 export snapshot은 다음 위치에 있다.

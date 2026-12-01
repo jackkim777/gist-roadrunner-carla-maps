@@ -1,9 +1,13 @@
 # GIST RoadRunner–CARLA Map Resources
 
-이 저장소는 GIST 교내 도로를 RoadRunner에서 모델링하고 CARLA에서 활용하기 위해 생성한 장면 원본, export snapshot 및 재현 문서를 정리한 연구용 자료이다.
+GIST 캠퍼스 도로를 모델링한 자료와 실차 자율주행에서 관찰된 후문 주행 실패를 재현한 자료를 제공한다. RoadRunner는 도로 장면을 만들고 편집하는 도구이며, CARLA는 가상환경에서 차량 주행을 모의하는 시뮬레이터다.
 
-- [GIST 전체 맵](#gist-전체-맵-gist_map)
-- [GIST 후문 실패 구간](#gist-후문-실패-구간-gist_rear_gate)
+| 맵 | 연구 활용 | CARLA에서 여는 방법 |
+|---|---|---|
+| [GIST 전체 맵](#gist-전체-맵-gist_map) | 캠퍼스 모델링 및 변환 검토. 학습 데이터 생성에는 사용하지 않았다. | FBX/XODR 가져오기 또는 XODR로 도로망 확인 |
+| [GIST 후문 실패 구간](#gist-후문-실패-구간-gist_rear_gate) | 실차 실패 구간 재현, 데이터 수집 및 주행 평가 | 제공된 Unreal 맵 파일을 설치해 열기 |
+
+**RoadRunner 라이선스** — 두 맵의 `.rrscene` 파일을 열거나 편집하려면 MathWorks RoadRunner를 설치하고 활성화해야 한다. RoadRunner는 유료 제품으로, 직접 구매한 라이선스나 소속 기관에서 제공하는 유효한 RoadRunner 라이선스가 필요하다. [MathWorks 설치 및 활성화 안내](https://www.mathworks.com/help/roadrunner/ug/install-and-activate-roadrunner.html)
 
 ## GIST 전체 맵 (GIST_MAP)
 
@@ -12,6 +16,8 @@ GIST 캠퍼스의 도로와 교차로를 RoadRunner에서 모델링한 맵이다
 ![GIST 캠퍼스의 항공 영상과 RoadRunner 전체 맵 비교](maps/GIST_MAP/preview/roadrunner_comparison.png)
 
 *그림 1. GIST 캠퍼스 전체 조감도. 왼쪽은 Google Earth 영상, 오른쪽은 건물과 수목을 포함한 RoadRunner 모델링 화면이다.*
+
+[RoadRunner에서 전체 맵 열기](docs/ROADRUNNER_GUIDE.md#gist-전체-맵-열기) · [CARLA에서 전체 맵 열기](docs/CARLA_GUIDE.md#gist-전체-맵)
 
 ### 제공 파일
 
@@ -49,6 +55,8 @@ RoadRunner 라이선스를 복구한 뒤 최신 장면에서 다시 export하는
 ![GIST 후문 교차로의 실제 도로 영상과 RoadRunner 재구성 비교](maps/GIST_REAR_GATE/preview/roadrunner_comparison.png)
 
 *그림 2. GIST 후문 교차로 재구성. 왼쪽 Google Earth 영상의 빨간 선은 평가 대상 경로를 표시하며, 오른쪽은 RoadRunner에서 재구성한 교차로다.*
+
+[RoadRunner에서 후문 맵 열기](docs/ROADRUNNER_GUIDE.md#gist-후문-장면-열기) · [CARLA에서 후문 맵 열기](docs/CARLA_GUIDE.md#gist-후문-맵-설치)
 
 ### 제공 파일
 
@@ -90,7 +98,7 @@ RoadRunner 라이선스를 복구한 뒤 최신 장면에서 다시 export하는
 
 ```powershell
 git lfs install
-git clone <repository-url>
+git clone https://github.com/jackkim777/gist-roadrunner-carla-maps.git
 ```
 
 ## 라이선스 및 공개 범위
